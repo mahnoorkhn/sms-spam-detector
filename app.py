@@ -143,10 +143,3 @@ if st.session_state.checked:
                     "so the result is only its default guess.")
         else:
             st.caption("The score is a confidence value from the model, not an exact probability.")
-
-st.divider()
-about = (f"Model: {MODEL['model']} with TF-IDF features, trained on {MODEL['n_messages']} unique SMS "
-         f"messages ({MODEL['n_terms']} words and word pairs)")
-if MODEL.get("holdout_f1"):
-    about += f". Spam F1-score on unseen test messages: {MODEL['holdout_f1']}"
-st.caption(about + f". Prediction engine: {ENGINE}. For learning purposes only.")
